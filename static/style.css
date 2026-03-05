@@ -1,0 +1,163 @@
+body {
+    background-color: #050505;
+    background-image: 
+        radial-gradient(circle at 30% 50%, rgba(57, 255, 20, 0.08) 0%, transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 30px 30px, 30px 30px;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.neon-text {
+    font-family: 'Caveat', cursive;
+    font-size: 11rem; /* Το μεγαλώνουμε αρκετά γιατί το Caveat βγαίνει πιο μικρό/λεπτό στη φύση του */
+    color: rgba(255, 255, 255, 0.9); /* Ελαφρώς πιο φωτεινό λευκό, αλλά όχι 100% */
+    text-shadow: 
+        0 0 5px rgba(255, 255, 255, 0.5), 
+        0 0 15px #39ff14, 
+        0 0 30px #39ff14, 
+        0 0 60px rgba(57, 255, 20, 0.8); /* Πιο δυνατή λάμψη που απλώνει ωραία */
+    margin: 0;
+    letter-spacing: 8px;
+}
+
+.container {
+    margin-left: 10%; /* Εδώ το σπρώχνουμε προς τα αριστερά */
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Κενό ανάμεσα στον τίτλο και το κείμενο */
+}
+
+.subtitle {
+    color: #a0a0a0;
+    font-family: 'Courier New', Courier, monospace; /* Κλασική γραμματοσειρά τερματικού */
+    font-size: 1.4rem;
+    margin: 0;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    border-left: 3px solid #39ff14; /* Μια neon πράσινη γραμμή στα αριστερά */
+    padding-left: 15px;
+}
+
+.highlight {
+    color: #39ff14; /* Κάνουμε το όνομα του Pi να φωσφορίζει στα χρώματα του τίτλου */
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+}
+
+.navbar {
+    position: absolute; /* Το "καρφιτσώνει" στην κορυφή */
+    top: 30px;
+    left: 10%; /* Ευθυγραμμίζεται με το υπόλοιπο κείμενο */
+    display: flex;
+    gap: 30px;
+}
+
+.navbar a {
+    color: #a0a0a0;
+    text-decoration: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.1rem;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.navbar a:hover {
+    color: #39ff14; /* Ανάβει πράσινο όταν περνάς το ποντίκι από πάνω */
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.8);
+}
+
+.social-links {
+    position: absolute; /* Το "καρφιτσώνει" στο κάτω μέρος της οθόνης */
+    bottom: 30px;
+    left: 10%; /* Για να είναι στην ίδια ευθεία με τα υπόλοιπα */
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    color: #666; /* Πιο σκοτεινό γκρι για να μην τραβάει την προσοχή από το κέντρο */
+    text-decoration: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.social-links a:hover {
+    color: #39ff14; /* Φωσφορίζει όταν πας το ποντίκι */
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+}
+
+.sys-monitor {
+    margin-top: 30px;
+    display: flex;
+    gap: 25px;
+    font-family: 'Courier New', Courier, monospace;
+    background: rgba(57, 255, 20, 0.03); /* Ένα πολύ αχνό πράσινο κουτί */
+    padding: 15px 25px;
+    border: 1px solid rgba(57, 255, 20, 0.2);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.05);
+}
+
+.stat .label {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.stat .value {
+    color: #39ff14;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(57, 255, 20, 0.4);
+}
+
+#secret-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    cursor: default; /* Κρατάει το βελάκι κανονικό για να είναι εντελώς κρυφό */
+    z-index: 1000;
+}
+
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Το βάζει στο background, πίσω από τα γράμματα */
+    opacity: 0; /* Ξεκινάει κρυμμένο */
+    transition: opacity 1.5s ease-in-out;
+    pointer-events: none; /* Επιτρέπει να κάνεις κλικ στα άλλα links μέσα από αυτό */
+}
+
+.user-counter {
+    position: absolute;
+    bottom: 30px;
+    right: 10%; /* Το βάζουμε δεξιά για να ισορροπήσει με τα social links */
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: #39ff14;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #39ff14;
+    animation: blink 2s infinite; /* Το κάνει να αναβοσβήνει */
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+

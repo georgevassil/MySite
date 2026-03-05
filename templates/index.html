@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="el">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V4ssil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#">About</a>
+        <a href="#">Projects</a>
+        <a href="#">Contact</a>
+    </nav>
+    <div class="container">
+        <h1 class="neon-text">V4ssil</h1>
+        <p class="subtitle">
+            > welcome to my corner of the internet_<br>
+            > served by a tiny but mighty <span class="highlight">raspberry pi zero 2 w</span>.
+        </p>
+        <div class="sys-monitor">
+            <div class="stat"><span class="label">CPU:</span> <span class="value">42°C</span></div>
+            <div class="stat"><span class="label">RAM:</span> <span class="value">128MB</span></div>
+            <div class="stat"><span class="label">UP:</span> <span class="value">12h 34m</span></div>
+        </div>
+    </div>
+    <div class="social-links">
+        <a href="#">[ github ]</a>
+        <a href="#">[ twitter ]</a>
+        <a href="#">[ email ]</a>
+    </div>
+    <div class="user-counter">
+        <span class="dot"></span>
+        <span class="count">{{ online_count }}</span> hackers online now
+    </div>
+
+
+
+    <!-- krufo koumpiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii -->
+    <div id="secret-btn"></div>
+    <canvas id="matrix-canvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%#&_(),.;:?!\\|{}<>[]^~';
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#39ff14';
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+
+        let matrixInterval;
+        document.getElementById('secret-btn').addEventListener('click', function() {
+            if (canvas.style.opacity == 1) {
+                canvas.style.opacity = 0;
+                clearInterval(matrixInterval);
+            } else {
+                canvas.style.opacity = 1;
+                matrixInterval = setInterval(drawMatrix, 35);
+            }
+        });
+    </script>
+    <!-- krufo koumpiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii -->
+
+
+</body>
+</html>
